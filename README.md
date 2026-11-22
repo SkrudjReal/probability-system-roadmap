@@ -1,53 +1,53 @@
 # Probability System Roadmap
 
-Исследовательский проект о том, как строить и проверять вероятностные прогнозы событий и паттернов поведения.
+A research project on building and validating probabilistic forecasts of events and behavioral patterns.
 
-## Идея
+## Idea
 
-Для конкретного события можно оценивать
+For a specific event, we can estimate
 
-`P(Y в момент t + h | контекст, доступный до t)`.
+`P(Y at time t + h | context available before t)`.
 
-Затем прогноз сохраняется до наступления события, сравнивается с фактическим исходом и проверяется на новых данных. Если нужно понять, какое действие изменяет вероятность события, это выделяется в отдельный причинный эксперимент.
+The forecast is then recorded before the event occurs, compared with the actual outcome, and evaluated on new data. Determining which action changes the probability of an event is treated as a separate causal experiment.
 
-Система должна помогать отвечать на вопросы вида:
+The system should help answer questions such as:
 
-- будет ли человек заниматься проектом вечером;
-- будет ли задача завершена к сроку;
-- каков диапазон доходности инструмента на заданном горизонте;
-- будет ли добровольный ответ на конкретное сообщение;
-- изменится ли режим сна после появления фиксированного рабочего графика.
+- will a person work on a project in the evening;
+- will a task be completed by its deadline;
+- what is the return range of an instrument over a given horizon;
+- will there be a voluntary response to a particular message;
+- will a fixed work schedule change sleep patterns.
 
-Это не обещание предсказать «все события мира». Переносимость метода, качество вероятностей и причинный эффект действий проверяются отдельно.
+This is not a promise to predict “every event in the world.” Method transferability, probability quality, and the causal effects of actions are evaluated separately.
 
-## Содержимое
+## Contents
 
-- [IDEA.md](IDEA.md) — исходная идея, уточнения и пример с режимом сна.
-- [ROADMAP.md](ROADMAP.md) — подробный план построения системы.
+- [IDEA.md](IDEA.md) — the original idea, clarifications, and a sleep-pattern example.
+- [ROADMAP.md](ROADMAP.md) — a detailed plan for building the system.
 
-## Принципы
+## Principles
 
-1. Сначала определить наблюдаемое событие, срок и источник фактического результата.
-2. Использовать только сведения, доступные в момент прогноза.
-3. Сравнивать сложную модель с простым ориентиром: исторической частотой или сезонной моделью.
-4. Оценивать вероятности по калибровке и proper scoring rules, например Brier score для событий да/нет.
-5. Делить временные данные по порядку времени, чтобы не обучаться на будущем.
-6. Хранить условия применимости паттерна, размер выборки и неопределённость.
-7. Разделять прогнозирование поведения и поиск действия, которое его меняет.
-8. Не выдавать запуск приложения, сообщение или корреляцию за доказательство мотивации, цели или причинного эффекта.
+1. First define an observable event, its deadline, and the source of the actual outcome.
+2. Use only information available at the time of the forecast.
+3. Compare complex models with a simple baseline: historical frequency or a seasonal model.
+4. Evaluate probabilities using calibration and proper scoring rules, such as the Brier score for binary events.
+5. Split temporal data chronologically to avoid training on the future.
+6. Store the conditions under which a pattern applies, the sample size, and uncertainty.
+7. Separate behavior prediction from finding an action that changes it.
+8. Do not present an application launch, message, or correlation as evidence of motivation, intent, or a causal effect.
 
-## Универсальный цикл
+## Universal cycle
 
-`событие → контекст → прогноз → зафиксированный исход → оценка ошибки → обновление`
+`event → context → forecast → recorded outcome → error evaluation → update`
 
-Для разных областей переиспользуются формат данных и проверка, но предметные источники, признаки, ограничения и модель могут отличаться.
+Data formats and evaluation can be reused across domains, but domain-specific sources, features, constraints, and models may differ.
 
-## Минимальная первая версия
+## Minimal first version
 
-Первая версия должна обслужить три разные постановки, хранить прогноз до исхода и сравнивать его с базовой линией. Хороший результат — не «самая уверенная история», а устойчивое улучшение на новых событиях.
+The first version should support three different problem settings, store forecasts before outcomes occur, and compare them with a baseline. A good result is a consistent improvement on new events, rather than “the most confident story.”
 
-Историческая проверка LLM имеет дополнительное ограничение: модель могла заранее видеть будущие события в обучающих данных. Поэтому качество нужно подтверждать на новых данных после фиксации прогнозов.
+Historical LLM evaluation has an additional limitation: the model may already have encountered future events in its training data. Quality must therefore be confirmed on new data after forecasts have been recorded.
 
-## Статус
+## Status
 
-Сейчас это концепция и письменный roadmap. Производственная модель, универсальная точность и подтверждённая причинная эффективность ещё не заявлены.
+This is currently a concept and a written roadmap. No production model, universal accuracy, or verified causal effectiveness is claimed yet.
